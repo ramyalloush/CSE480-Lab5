@@ -1,0 +1,4 @@
+Approach,Train accuracy,Test accuracy,Training time (s)
+Flattened + SVM,0.989,0.4767,133.366390012
+Flattened + RandomForest,1.0,0.4282,43.63085426899988
+CNN,0.8100000023841858,0.6398000121116638,173.00014533900003

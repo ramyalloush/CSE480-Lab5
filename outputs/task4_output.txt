@@ -1,0 +1,14 @@
+Input: (10000, 784)
+
+Metric                                         PCA   TruncatedSVD         better
+Silhouette (higher better)                  0.0161        -0.0346            PCA
+Davies-Bouldin (lower better)               6.3596         6.8017            PCA
+Calinski-Harabasz (higher better)        1693.8521       888.2647            PCA
+15-NN accuracy in 2D (higher better)        0.4320         0.3248            PCA
+Variance explained                          0.1678         0.1416            PCA
+
+Separation metrics won: {'PCA': 4, 'TruncatedSVD': 0}
+>>> PCA preserves better cluster separation (silhouette 0.0161 vs. -0.0346)
+
+Cosine similarity of SVD component 1 and the mean image: 0.9992
+After centring X by hand, max |SVD - PCA| difference: 1.95e-03

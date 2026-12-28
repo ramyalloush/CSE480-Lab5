@@ -1,0 +1,26 @@
+Input X: (10000, 784) uint8 | unique pixel values: 256
+Output : (10000, 784) float32 | unique pixel values: [0. 1.]
+Row of pixels before: [183 253 171   0   0 173 252 253 252 131]
+Row of pixels after : [1 1 1 0 0 1 1 1 1 1]
+clone() works: PixelThresholder(threshold=90)
+
+Pipeline steps: threshold -> pca -> clf
+  threshold  PixelThresholder()
+  pca        PCA(n_components=50, random_state=42)
+  clf        LogisticRegression(max_iter=2000)
+Variance kept by 50 PCs: 0.7231
+
+Threshold search (5-fold cross-validation):
+  threshold=0    CV accuracy = 0.9002 +/- 0.0045
+  threshold=30   CV accuracy = 0.8988 +/- 0.0039
+  threshold=60   CV accuracy = 0.8972 +/- 0.0025
+  threshold=90   CV accuracy = 0.8943 +/- 0.0030
+  threshold=127  CV accuracy = 0.8895 +/- 0.0053
+  threshold=160  CV accuracy = 0.8841 +/- 0.0051
+  threshold=190  CV accuracy = 0.8790 +/- 0.0039
+  threshold=220  CV accuracy = 0.8705 +/- 0.0070
+Best threshold: 0
+
+Test accuracy, no thresholding      : 0.9071
+Test accuracy, threshold=127        : 0.9010
+Test accuracy, best threshold       : 0.9070

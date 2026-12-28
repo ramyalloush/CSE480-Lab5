@@ -1,0 +1,29 @@
+=== CIFAR-10: raw input (10000, 32, 32, 3) uint8 labels (10000, 1)
+CNN input  : train (10000, 32, 32, 3)  test (10000, 32, 32, 3)
+Flat input : train (10000, 3072)  test (10000, 3072)
+Pixel range: 0.0 to 1.0
+
+Flattened + SVM          test accuracy = 0.4767  (133.4 s)
+Flattened + RandomForest test accuracy = 0.4282  (43.6 s)
+CNN                      test accuracy = 0.6398  (173.0 s)
+
+                          Train accuracy  Test accuracy  Training time (s)
+Approach                                                                  
+Flattened + SVM                    0.989         0.4767           133.3664
+Flattened + RandomForest           1.000         0.4282            43.6309
+CNN                                0.810         0.6398           173.0001
+
+=== MNIST: raw input (5000, 28, 28) uint8 labels (5000,)
+CNN input  : train (5000, 28, 28, 1)  test (10000, 28, 28, 1)
+Flat input : train (5000, 784)  test (10000, 784)
+Pixel range: 0.0 to 1.0
+
+Flattened + SVM          test accuracy = 0.9626  (2.2 s)
+Flattened + RandomForest test accuracy = 0.9416  (2.0 s)
+CNN                      test accuracy = 0.9842  (63.1 s)
+
+                          Train accuracy  Test accuracy  Training time (s)
+Approach                                                                  
+Flattened + SVM                   1.0000         0.9626             2.1778
+Flattened + RandomForest          1.0000         0.9416             1.9801
+CNN                               0.9982         0.9842            63.0994
